@@ -1,74 +1,121 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Hey My Love❤️</title>
+    <title>Hey My Love❤️</title>
+    <!-- Cute font -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #87CEEB; /* light blue background */
+            font-family: 'Pacifico', cursive;
+        }
 
-  <style>
-    body {
-      text-align: center;
-      font-family: Arial, sans-serif;
-      margin-top: 50px;
-      background-color: #fdf6f0;
-    }
+        h1 {
+            text-align: center;
+            color: pink;
+            font-size: 36px;
+            margin-top: 50px;
+        }
 
-    p {
-      max-width: 600px;
-      margin: auto;
-      font-size: 18px;
-    }
+        #message {
+            display: none;
+            margin-top: 20px;
+            font-size: 20px;
+            color: #333;
+            text-align: center;
+        }
 
-    button {
-      padding: 10px 20px;
-      font-size: 16px;
-      margin: 10px;
-      cursor: pointer;
-      position: relative;
-    }
-  </style>
+        #message p {
+            letter-spacing: 1px;
+            word-spacing: 5px;
+            line-height: 1.6;
+        }
+
+        #showBtn {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 24px;
+            font-size: 18px;
+            background-color: #ff5c5c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Pacifico', cursive;
+        }
+
+        #showBtn:hover {
+            background-color: #e04e4e;
+        }
+
+        #message audio {
+            display: block;
+            margin: 10px auto;
+        }
+
+        /* Image styling, now visible immediately */
+        #loveImage {
+            max-width: 300px;
+            margin: 20px auto;
+            border-radius: 15px;
+            display: block;
+        }
+    </style>
 </head>
-
 <body>
+    <h1>Baby, I have something to say...</h1>
 
-  <h1>I’m sorry 😔🥺</h1>
+    <!-- Button -->
+    <button id="showBtn">Click Me pleaseee 🥺</button>
 
-  <p>
-Hey baby, i'm so sorry about all that has occured today. Sorry
-for making you feel like i don't trust you in this relationship.
+    <!-- Hidden apology message -->
+    <div id="message">
+        <!-- Apology text -->
+        <p id="apologyText">
+Hey baby, i'm so sorry about all that has occured today. Sorry for making you feel like i don't trust you in this relationship.
 
-I do trust you baby. I trust you with my whole life 🥺. Thank you
-for making me feel loved, seen and heard. To be honest, i've been
-happier before than when i'm with you and i would like, i mean LOVE,
-you to be my future🥹.
+I do trust you baby. I trust you with my whole life 🥺. Thank you for making me feel loved, seen and heard. To be honest, i've been happier before than when i'm with you and i would like, i mean LOVE, you to be my future🥹.
 
-I'm so LUCKY to be your boyfriend. I'm so grateful 
-a guy like me was given a chance by the most beautiful, gorgeous, kind,
-loving, caring, self-less and God-fearing girl i have ever layed my eyes upon🥹❤️.
+I'm so LUCKY to be your boyfriend. I'm so grateful a guy like me was given a chance by the most beautiful, gorgeous, kind, loving, caring, self-less and God-fearing girl i have ever layed my eyes upon🥹❤️.
 
 I LOVE YOU SO MUCH 😭❤️❤️❤️❤️❤️!!!
+        </p>
 
-  </p>
+        <!-- Image visible immediately -->
+        <img id="loveImage" src="love.jpeg" alt="Cute love image">
 
-  <br><br>
+        <!-- Music -->
+        <audio id="musicPlayer" autoplay loop>
+            <source src="lovesong.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
 
-  <button onclick="forgive()">Yes, I forgive you 🥹❤️</button>
-  <button id="noBtn" onmouseover="moveButton()">No 😒</button>
+    <script>
+        const btn = document.getElementById('showBtn');
+        const message = document.getElementById('message');
+        const apologyText = document.getElementById('apologyText');
+        const music = document.getElementById('musicPlayer');
 
-  <script>
-    function forgive() {
-      document.body.innerHTML = "<h1>Thank you 😭❤️</h1><p>I promise to do better.</p>";
-    }
+        btn.addEventListener('click', () => {
+            message.style.display = 'block'; // show message
+            btn.style.display = 'none';      // hide button
 
-    function moveButton() {
-      let button = document.getElementById("noBtn");
+            // Play music automatically
+            music.play();
 
-      let x = Math.random() * window.innerWidth - 100;
-      let y = Math.random() * window.innerHeight - 50;
-
-      button.style.position = "absolute";
-      button.style.left = x + "px";
-      button.style.top = y + "px";
-    }
-  </script>
-
+            // Progressive text reveal
+            const text = apologyText.textContent;
+            apologyText.textContent = ''; 
+            let i = 0;
+            const interval = setInterval(() => {
+                apologyText.textContent += text[i];
+                i++;
+                if (i >= text.length) {
+                    clearInterval(interval);
+                }
+            }, 30); // slightly faster for long text
+        });
+    </script>
 </body>
 </html>
