@@ -2,11 +2,10 @@
 <html>
 <head>
     <title>Hey My Love ❤️</title>
-    <!-- Cute font -->
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: #87CEEB; /* light blue background */
+            background-color: #87CEEB;
             font-family: 'Pacifico', cursive;
         }
 
@@ -20,7 +19,7 @@
         #message {
             display: none;
             margin-top: 20px;
-            font-size: 24px; /* bigger text for mobile */
+            font-size: 24px;
             color: #333;
             text-align: center;
         }
@@ -28,12 +27,12 @@
         #message p {
             letter-spacing: 1px;
             word-spacing: 5px;
-            line-height: 1.8; /* better spacing */
+            line-height: 1.8;
         }
 
-        #showBtn {
+        .btn {
             display: block;
-            margin: 30px auto;
+            margin: 20px auto;
             padding: 12px 24px;
             font-size: 18px;
             background-color: #ff5c5c;
@@ -44,16 +43,10 @@
             font-family: 'Pacifico', cursive;
         }
 
-        #showBtn:hover {
+        .btn:hover {
             background-color: #e04e4e;
         }
 
-        #message audio {
-            display: block;
-            margin: 10px auto;
-        }
-
-        /* Image visible while text progresses */
         #loveImage {
             max-width: 300px;
             margin: 20px auto;
@@ -61,77 +54,92 @@
             display: block;
         }
 
-        /* Responsive adjustments for phones */
+        /* Responsive adjustments */
         @media (max-width: 480px) {
-            #message {
-                font-size: 28px;
-            }
+            #message { font-size: 28px; }
+            h1 { font-size: 42px; }
+            .btn { font-size: 20px; padding: 14px 28px; }
+            #loveImage { max-width: 80%; }
+        }
 
-            h1 {
-                font-size: 42px;
-            }
-
-            #showBtn {
-                font-size: 20px;
-                padding: 14px 28px;
-            }
-
-            #loveImage {
-                max-width: 80%;
-            }
+        #resultMessage {
+            display: none;
+            font-size: 26px;
+            color: #ff69b4;
+            margin-top: 20px;
+            text-align: center;
         }
     </style>
 </head>
 <body>
     <h1>Baby, I have something to say...</h1>
 
-    <!-- Button -->
-    <button id="showBtn">Click Me pleaseee🥺</button>
+    <!-- Show text button -->
+    <button id="showBtn" class="btn">Click Me pleaseee🥺</button>
 
-    <!-- Hidden apology message -->
+    <!-- Apology message and image -->
     <div id="message">
         <p id="apologyText">
 Hey baby, i'm so sorry about all that has occured today. Sorry for making you feel like i don't trust you in this relationship.
 
-I do trust you baby. I trust you with my whole life 🥺. Thank you for making me feel loved, seen and heard. To be honest, i've never been happier before than when i'm with you and i would like, i mean LOVE, you to be my future🥹.
+I do trust you baby. I trust you with my whole life 🥺. Thank you for making me feel loved, seen and heard. To be honest, i've been happier before than when i'm with you and i would like, i mean LOVE, you to be my future🥹.
 
 I'm so LUCKY to be your boyfriend. I'm so grateful a guy like me was given a chance by the most beautiful, gorgeous, kind, loving, caring, self-less and God-fearing girl i have ever layed my eyes upon🥹❤️.
 
 I LOVE YOU SO MUCH 😭❤️❤️❤️❤️❤️!!!
         </p>
 
-        <!-- Image visible immediately -->
         <img id="loveImage" src="love.jpeg" alt="Cute love image">
 
-        <!-- Music -->
         <audio id="musicPlayer" autoplay loop>
             <source src="lovesong.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
         </audio>
+
+        <!-- Forgive buttons -->
+        <button id="forgiveBtn" class="btn">I Forgive You ❤️</button>
+        <button id="upsetBtn" class="btn">I'm Still Upset 😢</button>
+
+        <!-- Result message -->
+        <p id="resultMessage"></p>
     </div>
 
     <script>
-        const btn = document.getElementById('showBtn');
+        const showBtn = document.getElementById('showBtn');
         const message = document.getElementById('message');
         const apologyText = document.getElementById('apologyText');
+        const loveImage = document.getElementById('loveImage');
         const music = document.getElementById('musicPlayer');
+        const forgiveBtn = document.getElementById('forgiveBtn');
+        const upsetBtn = document.getElementById('upsetBtn');
+        const resultMessage = document.getElementById('resultMessage');
 
-        btn.addEventListener('click', () => {
+        showBtn.addEventListener('click', () => {
             message.style.display = 'block';
-            btn.style.display = 'none';
+            showBtn.style.display = 'none';
             music.play();
 
-            // Progressive text reveal
             const text = apologyText.textContent;
-            apologyText.textContent = ''; 
+            apologyText.textContent = '';
             let i = 0;
             const interval = setInterval(() => {
                 apologyText.textContent += text[i];
                 i++;
-                if (i >= text.length) {
-                    clearInterval(interval);
-                }
+                if (i >= text.length) clearInterval(interval);
             }, 30);
+        });
+
+        forgiveBtn.addEventListener('click', () => {
+            resultMessage.style.display = 'block';
+            resultMessage.textContent = "🥰 Thank you, my love! You just made my day!";
+            forgiveBtn.style.display = 'none';
+            upsetBtn.style.display = 'none';
+        });
+
+        upsetBtn.addEventListener('click', () => {
+            resultMessage.style.display = 'block';
+            resultMessage.textContent = "😔 I understand, I’ll do better. I love you.";
+            forgiveBtn.style.display = 'none';
+            upsetBtn.style.display = 'none';
         });
     </script>
 </body>
