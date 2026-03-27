@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Hey My Love❤️</title>
+    <title>Hey My Love ❤️</title>
     <!-- Cute font -->
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <style>
@@ -20,7 +20,7 @@
         #message {
             display: none;
             margin-top: 20px;
-            font-size: 20px;
+            font-size: 24px; /* bigger text for mobile */
             color: #333;
             text-align: center;
         }
@@ -28,7 +28,7 @@
         #message p {
             letter-spacing: 1px;
             word-spacing: 5px;
-            line-height: 1.6;
+            line-height: 1.8; /* better spacing */
         }
 
         #showBtn {
@@ -53,12 +53,32 @@
             margin: 10px auto;
         }
 
-        /* Image styling, now visible immediately */
+        /* Image visible while text progresses */
         #loveImage {
             max-width: 300px;
             margin: 20px auto;
             border-radius: 15px;
             display: block;
+        }
+
+        /* Responsive adjustments for phones */
+        @media (max-width: 480px) {
+            #message {
+                font-size: 28px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            #showBtn {
+                font-size: 20px;
+                padding: 14px 28px;
+            }
+
+            #loveImage {
+                max-width: 80%;
+            }
         }
     </style>
 </head>
@@ -66,11 +86,10 @@
     <h1>Baby, I have something to say...</h1>
 
     <!-- Button -->
-    <button id="showBtn">Click Me pleaseee 🥺</button>
+    <button id="showBtn">Click Me pleaseee🥺</button>
 
     <!-- Hidden apology message -->
     <div id="message">
-        <!-- Apology text -->
         <p id="apologyText">
 Hey baby, i'm so sorry about all that has occured today. Sorry for making you feel like i don't trust you in this relationship.
 
@@ -98,10 +117,8 @@ I LOVE YOU SO MUCH 😭❤️❤️❤️❤️❤️!!!
         const music = document.getElementById('musicPlayer');
 
         btn.addEventListener('click', () => {
-            message.style.display = 'block'; // show message
-            btn.style.display = 'none';      // hide button
-
-            // Play music automatically
+            message.style.display = 'block';
+            btn.style.display = 'none';
             music.play();
 
             // Progressive text reveal
@@ -114,7 +131,7 @@ I LOVE YOU SO MUCH 😭❤️❤️❤️❤️❤️!!!
                 if (i >= text.length) {
                     clearInterval(interval);
                 }
-            }, 30); // slightly faster for long text
+            }, 30);
         });
     </script>
 </body>
